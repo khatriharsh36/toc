@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review insight studio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-dark mb-3 mb-md-4">
+    <div class="container page-shell justify-content-center">
+        <a class="navbar-brand text-center" href="#">
+            <i class="fas fa-store"></i> Review insight studio
+        </a>
+    </div>
+</nav>
+
+<main class="container page-shell pb-5">
+
+    <header class="intro-section text-center mb-4 mb-lg-5">
+        <h1 class="intro-title">Tell us how it went</h1>
+        <p class="intro-sub">Share a few order details and your honest take — we’ll read the tone of what you wrote and surface a simple summary just below.</p>
+    </header>
+
+    <!-- Form: single focused column -->
+    <div class="row justify-content-center mb-4 mb-lg-5">
+        <div class="col-12 col-lg-11 col-xl-9">
+            <div class="card page-form-card p-4 p-md-5">
+                <div class="form-card-header mb-4">
+                    <h2 class="section-heading h3 mb-2">
+                        <i class="fas fa-pen-nib text-primary"></i> Write your review
+                    </h2>
+                    <p class="text-muted small mb-0">Three short steps. Each field shows a quick example — match that shape and you’re all set.</p>
+                </div>
+
+                <form id="reviewForm" novalidate>
+
+                    <section class="form-section" aria-labelledby="section-details">
+                        <h3 id="section-details" class="form-section-title">
+                            <span class="step-badge" aria-hidden="true">1</span>
+                            About you
+                        </h3>
+                        <p class="form-section-lead">We use this to connect your notes to the right order and to reach you only if it matters.</p>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label" for="orderId">Order ID</label>
+                                <input type="text" id="orderId" class="form-control"
+                                       placeholder="e.g. ORD-12345" required>
+                                <div class="invalid-feedback">
+                                    Use the format <strong>ORD-</strong> followed by exactly five digits (e.g. ORD-00412).
+                                </div>
+                                <div class="valid-feedback">
+                                    <i class="fas fa-check-circle"></i> That format works.
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="email">Email</label>
+                                <input type="text" id="email" class="form-control"
+                                       placeholder="e.g. name@example.com" required>
+                                <div class="invalid-feedback">
+                                    Please enter a full address with <strong>@</strong> and a domain (e.g. name@shop.com).
+                                </div>
+                                <div class="valid-feedback">
+                                    <i class="fas fa-check-circle"></i> Email looks valid.
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label" for="phone">Mobile number</label>
+                                <input type="text" id="phone" class="form-control"
+                                       placeholder="e.g. 9876543210" required>
+                                <div class="invalid-feedback">
+                                    Use a 10-digit Indian mobile number beginning with <strong>6–9</strong>, no spaces.
+                                </div>
+                                <div class="valid-feedback">
+                                    <i class="fas fa-check-circle"></i> Number checks out.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="form-section" aria-labelledby="section-product">
+                        <h3 id="section-product" class="form-section-title">
+                            <span class="step-badge" aria-hidden="true">2</span>
+                            The item
+                        </h3>
+                        <p class="form-section-lead">What you ordered, where it lives online, and how you’d score it.</p>
+                        <div class="row g-3">
+                            <div class="col-sm-6 col-lg-4">
+                                <label class="form-label" for="rating">Rating (1–5)</label>
+                                <input type="text" id="rating" class="form-control"
+                                       placeholder="1 to 5" required>
+                                <div class="invalid-feedback">
+                                    Enter one whole number from <strong>1</strong> (lowest) to <strong>5</strong> (highest).
+                                </div>
+                                <div class="valid-feedback">
+                                    <i class="fas fa-check-circle"></i> Rating captured.
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-lg-8">
+                                <label class="form-label" for="category">Category</label>
+                                <input type="text" id="category" class="form-control"
+                                       placeholder="e.g. Electronics, Fashion, Books…" required>
+                                <div class="invalid-feedback">
+                                    Letters and spaces only, between <strong>3</strong> and <strong>20</strong> characters.
+                                </div>
+                                <div class="valid-feedback">
+                                    <i class="fas fa-check-circle"></i> Category noted.
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label" for="url">Product page URL</label>
+                                <input type="text" id="url" class="form-control"
+                                       placeholder="e.g. https://shop.com/product/123" required>
+                                <div class="invalid-feedback">
+                                    Paste a full link starting with <strong>http://</strong> or <strong>https://</strong>.
+                                </div>
+                                <div class="valid-feedback">
+                                    <i class="fas fa-check-circle"></i> Link looks usable.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="form-section form-section-last" aria-labelledby="section-feedback">
+                        <h3 id="section-feedback" class="form-section-title">
+                            <span class="step-badge" aria-hidden="true">3</span>
+                            What you want to say
+                        </h3>
+                        <p class="form-section-lead">A headline plus the details — plain language works best.</p>
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label" for="reviewTitle">Review title</label>
+                                <input type="text" id="reviewTitle" class="form-control"
+                                       placeholder="e.g. Great product, fast delivery" required>
+                                <div class="invalid-feedback">
+                                    Use <strong>5–50</strong> characters — letters, numbers, and spaces only.
+                                </div>
+                                <div class="valid-feedback">
+                                    <i class="fas fa-check-circle"></i> Title fits.
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label" for="reviewText">Your review</label>
+                                <textarea id="reviewText" class="form-control" rows="5"
+                                          placeholder="e.g. The product was amazing and arrived on time. Highly recommend!"
+                                          required></textarea>
+                                <div class="invalid-feedback">
+                                    Aim for <strong>10–500</strong> characters, everyday punctuation, and no HTML or code.
+                                </div>
+                                <div class="valid-feedback">
+                                    <i class="fas fa-check-circle"></i> Reads clear — nice work.
+                                </div>
+                                <small class="text-muted mt-2 d-block">
+                                    <span id="charCount">0</span> / 500 characters
+                                </small>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 py-3 mt-2">
+                            <i class="fas fa-paper-plane"></i>&nbsp; Submit and analyse
+                        </button>
+                    </section>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results: stacked below form, same reading width -->
+    <div class="row justify-content-center results-panel">
+        <div class="col-12 col-lg-11 col-xl-9">
+            <div class="results-panel-head text-center text-lg-start mb-3">
+                <h2 class="results-panel-title h4 mb-1">Your snapshot</h2>
+                <p class="text-muted small mb-0">After a successful submit, you’ll see tone mix and standout words from what you wrote.</p>
+            </div>
+
+            <div id="successMessage" class="alert alert-success d-none mb-4" role="alert">
+                <i class="fas fa-check-circle"></i>
+                <strong>You’re set.</strong> Everything validated — scroll for tone and keywords.
+            </div>
+
+            <div id="sentimentCard" class="card p-4 p-md-4 mb-4 d-none">
+                <h3 class="section-heading h5 mb-3">
+                    <i class="fas fa-brain"></i> Overall tone
+                </h3>
+
+                <div class="sentiment-result text-center p-4 rounded mb-3" id="sentimentDisplay">
+                    <div class="sentiment-icon mb-2" id="sentimentIcon"></div>
+                    <p id="sentimentLabel" class="h3 mb-2 sentiment-label-text"></p>
+                    <p class="mb-0" id="sentimentDescription"></p>
+                </div>
+
+                <div class="sentiment-breakdown">
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <small>Upbeat</small>
+                            <small id="positiveScore">0%</small>
+                        </div>
+                        <div class="progress progress-thick">
+                            <div class="progress-bar bg-success" id="positiveBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <small>Balanced</small>
+                            <small id="neutralScore">0%</small>
+                        </div>
+                        <div class="progress progress-thick">
+                            <div class="progress-bar bg-warning" id="neutralBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-0">
+                        <div class="d-flex justify-content-between mb-1">
+                            <small>Critical</small>
+                            <small id="negativeScore">0%</small>
+                        </div>
+                        <div class="progress progress-thick">
+                            <div class="progress-bar bg-danger" id="negativeBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="keywordCard" class="card p-4 d-none">
+                <h3 class="section-heading h5 mb-3">
+                    <i class="fas fa-tags"></i> Words that stood out
+                </h3>
+                <p class="text-muted small mb-3">These terms nudged the tone mix — they’re pulled straight from your text.</p>
+                <div id="keywordTags" class="keyword-tags-wrap"></div>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
